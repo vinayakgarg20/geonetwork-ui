@@ -4,6 +4,15 @@
   role="list"
   [ngClass]="[containerClass, 'size-' + subComponentSize]"
 >
+  @for (item of visibleItems; track item) {
+    <!-- the element of the list for screen readers, without any effect on the layout -->
+    <div role="listitem" class="contents">
+      <ng-container
+        [ngTemplateOutlet]="blockTemplate"
+        [ngTemplateOutletContext]="{ $implicit: item, size: subComponentSize }"
+      ></ng-container>
+    </div>
+  }
   <ng-content></ng-content>
 </div>
 <gn-ui-pagination-dots
