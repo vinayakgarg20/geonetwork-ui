@@ -64,6 +64,8 @@ export class RecordApisComponent implements OnInit {
   maxHeight = '0px'
   opacity = 0
   selectedApiLink: DatasetServiceDistribution
+  // the form is only rendered once it is needed, then kept for the closing transition
+  hasBeenOpened = false
 
   apiLinks$ = this.facade.apiLinks$.pipe(
     switchMap(async (apiLinks) => {
@@ -114,6 +116,7 @@ export class RecordApisComponent implements OnInit {
 
   openRecordApiForm(link: DatasetServiceDistribution) {
     this.selectedApiLink = link
+    this.hasBeenOpened = true
     this.setStyle(link)
   }
 
