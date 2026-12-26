@@ -53,6 +53,10 @@ describe('FavoriteStarComponent', () => {
             lang: string
             translations: object
           }>(),
+          // used by the translate pipe of the star toggle
+          stream: jest.fn((key: string) => of(key)),
+          onTranslationChange: new EventEmitter(),
+          onFallbackLangChange: new EventEmitter(),
         }),
         MockProvider(Location, {
           path: () => '/',

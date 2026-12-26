@@ -37,7 +37,7 @@ import {
 } from 'rxjs/operators'
 import { PopupAlertComponent } from '@geonetwork-ui/ui/widgets'
 import { CommonModule } from '@angular/common'
-import { TranslateDirective } from '@ngx-translate/core'
+import { TranslateDirective, TranslatePipe } from '@ngx-translate/core'
 import { ButtonComponent } from '../button/button.component'
 import {
   NgIconComponent,
@@ -56,6 +56,7 @@ export type AutocompleteItem = unknown
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
+    TranslatePipe,
     PopupAlertComponent,
     MatAutocompleteModule,
     CommonModule,
