@@ -16,6 +16,7 @@ import { propagateToDocumentOnly } from '@geonetwork-ui/util/shared'
   host: {
     // these attributes are rendered on the inner <button> instead
     '[attr.aria-label]': 'null',
+    '[attr.aria-expanded]': 'null',
     '[attr.aria-pressed]': 'null',
     '[attr.aria-controls]': 'null',
     '[attr.aria-haspopup]': 'null',

@@ -90,6 +90,7 @@ describe('ButtonComponent', () => {
       expect(inner.getAttribute('aria-label')).toBe('Close')
       expect(inner.getAttribute('aria-expanded')).toBe('true')
       expect(host.hasAttribute('aria-label')).toBe(false)
+      expect(host.hasAttribute('aria-expanded')).toBe(false)
     })
   })
 })
