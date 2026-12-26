@@ -1,3 +1,4 @@
+import { ChangeDetectorRef } from '@angular/core'
 import { By } from '@angular/platform-browser'
 import { RecordApiFormComponent } from '@geonetwork-ui/ui/elements'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
@@ -85,6 +86,33 @@ describe('RecordApisComponent', () => {
     })
     it('should update opacity for transition', () => {
       expect(component.opacity).toEqual(0)
+    })
+  })
+
+  describe('keyboard and screen readers', () => {
+    const panel = (): HTMLElement =>
+      fixture.nativeElement.querySelector('[data-test="apiFormPanel"]')
+    const refresh = () => {
+      fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck()
+      fixture.detectChanges()
+    }
+    it('makes the closed panel inert', () => {
+      expect(panel().hasAttribute('inert')).toBe(true)
+      component.openRecordApiForm(serviceDistributionMock)
+      refresh()
+      expect(panel().hasAttribute('inert')).toBe(false)
+    })
+    it('gives the focus back to the button that opened the panel', () => {
+      const trigger = document.createElement('button')
+      document.body.appendChild(trigger)
+      trigger.focus()
+      component.openRecordApiForm(serviceDistributionMock)
+      // another card opened while the panel is open does not change the return point
+      document.body.focus()
+      component.openRecordApiForm(serviceDistributionMock)
+      component.closeRecordApiForm()
+      expect(document.activeElement).toBe(trigger)
+      trigger.remove()
     })
   })
 

@@ -7,9 +7,13 @@
       class="w-full sm:h-[344px] grid"
       [ngClass]="(thumbnailUrl$ | async) ? 'h-[640px]' : 'h-[344px]'"
     >
+      <!-- hidden when the header is collapsed, the navigation bar then takes
+      its place: out of reach of the keyboard and screen readers -->
       <div
         [style.background]="backgroundCss"
         [style.opacity]="-1 + (1 - expandRatio) * 2 < 1 ? '1' : '0'"
+        [attr.inert]="-1 + (1 - expandRatio) * 2 < 1 ? null : ''"
+        data-test="expandedHeader"
       >
         <div class="h-full w-full container-lg mx-auto px-4">
           <div
