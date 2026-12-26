@@ -14,7 +14,22 @@ import {
   inject,
   ChangeDetectionStrategy,
 } from '@angular/core'
-import tippy, { Instance } from 'tippy.js'
+import tippy, { Instance, Plugin } from 'tippy.js'
+
+// Escape hides the popover, wherever the focus is (RGAA 10.13)
+const hideOnEscape: Plugin = {
+  name: 'hideOnEscape',
+  defaultValue: true,
+  fn({ hide }) {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') hide()
+    }
+    return {
+      onShow: () => document.addEventListener('keydown', onKeyDown),
+      onHide: () => document.removeEventListener('keydown', onKeyDown),
+    }
+  },
+}
 
 @Component({
   selector: 'gn-ui-popover',
@@ -32,6 +47,9 @@ export class PopoverComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() content: string | TemplateRef<any>
   @Input() theme:
     'light' | 'light-border' | 'translucent' | 'material' | 'dark' | ''
+  // names the trigger and makes it reachable with the keyboard, which shows the popover;
+  // give it when the projected content is not focusable itself (an icon, a text)
+  @Input() label: string
 
   private tippyInstance: Instance
   private view: EmbeddedViewRef<any>
@@ -57,6 +75,12 @@ export class PopoverComponent implements AfterViewInit, OnChanges, OnDestroy {
       content: this.getContent(),
       allowHTML: true,
       theme: this.theme,
+      // the pointer can move onto the popover without hiding it
+      interactive: true,
+      appendTo: () => document.body,
+      // the trigger is described by the popover while it is shown
+      aria: { content: 'describedby', expanded: false },
+      plugins: [hideOnEscape],
     })
   }
 
@@ -73,6 +97,10 @@ export class PopoverComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.tippyInstance.setContent(this.getContent())
       }
     }
+  }
+
+  show() {
+    this.tippyInstance?.show()
   }
 
   ngOnDestroy(): void {
