@@ -1,10 +1,6 @@
 import { inject, ModuleWithProviders, NgModule } from '@angular/core'
 import { RouteReuseStrategy } from '@angular/router'
-import {
-  FullRouterStateSerializer,
-  routerReducer,
-  StoreRouterConnectingModule,
-} from '@ngrx/router-store'
+import { routerReducer, StoreRouterConnectingModule } from '@ngrx/router-store'
 import { StoreModule } from '@ngrx/store'
 import { ROUTER_STATE_KEY } from './constants'
 import { RouterService } from './router.service'
@@ -12,6 +8,7 @@ import { SearchRouteReuseStrategy } from './SearchRouteReuseStrategy'
 import { RouterFacade } from './state/router.facade'
 import { ROUTER_CONFIG, RouterConfigModel } from './router.config'
 import { RouterEffects } from './state/router.effects'
+import { RouterStateWithComponentsSerializer } from './state/router-state.serializer'
 import { EffectsModule } from '@ngrx/effects'
 
 @NgModule({
@@ -19,7 +16,7 @@ import { EffectsModule } from '@ngrx/effects'
     StoreModule.forFeature(ROUTER_STATE_KEY, routerReducer),
     StoreRouterConnectingModule.forRoot({
       stateKey: ROUTER_STATE_KEY,
-      serializer: FullRouterStateSerializer,
+      serializer: RouterStateWithComponentsSerializer,
     }),
     EffectsModule.forFeature([RouterEffects]),
   ],
