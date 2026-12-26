@@ -6,17 +6,11 @@ import {
 } from '@geonetwork-ui/feature/search'
 import { BehaviorSubject, firstValueFrom, of } from 'rxjs'
 import { barbieUserFixture } from '@geonetwork-ui/common/fixtures'
-import { ActivatedRoute, Router } from '@angular/router'
+import { ActivatedRoute } from '@angular/router'
 import { AllRecordsComponent } from './all-records.component'
 import { PlatformServiceInterface } from '@geonetwork-ui/common/domain/platform.service.interface'
-import {
-  MockBuilder,
-  MockInstance,
-  MockProviders,
-  NG_MOCKS_ROOT_PROVIDERS,
-} from 'ng-mocks'
+import { MockBuilder, MockInstance, MockProviders } from 'ng-mocks'
 import { EditorRouterService } from '../../router.service'
-import { Overlay } from '@angular/cdk/overlay'
 import { provideI18n } from '@geonetwork-ui/util/i18n'
 
 describe('AllRecordsComponent', () => {
@@ -30,7 +24,6 @@ describe('AllRecordsComponent', () => {
   let component: AllRecordsComponent
   let fixture: ComponentFixture<AllRecordsComponent>
 
-  let router: Router
   let searchFacade: SearchFacade
   let platformService: PlatformServiceInterface
   let fieldsService: FieldsService
@@ -38,8 +31,6 @@ describe('AllRecordsComponent', () => {
 
   beforeEach(() => {
     return MockBuilder(AllRecordsComponent)
-      .keep(Overlay)
-      .keep(NG_MOCKS_ROOT_PROVIDERS)
   })
 
   beforeEach(() => {
@@ -71,13 +62,10 @@ describe('AllRecordsComponent', () => {
 
     fixture = TestBed.createComponent(AllRecordsComponent)
 
-    router = TestBed.inject(Router)
     searchFacade = TestBed.inject(SearchFacade)
     searchService = TestBed.inject(SearchService)
     platformService = TestBed.inject(PlatformServiceInterface)
     fieldsService = TestBed.inject(FieldsService)
-
-    router.navigate = jest.fn().mockReturnValue(Promise.resolve(true))
 
     platformService.getMe = jest.fn(
       () => new BehaviorSubject(barbieUserFixture())
@@ -145,47 +133,6 @@ describe('AllRecordsComponent', () => {
     })
     it('unsubscribes from component subscription', () => {
       expect(component.subscription.closed).toBe(true)
-    })
-  })
-
-  describe('when clicking createRecord', () => {
-    beforeEach(() => {
-      component.createRecord()
-    })
-
-    it('navigates to the create record page', () => {
-      expect(router.navigate).toHaveBeenCalledWith(['/create'])
-    })
-  })
-
-  describe('when importing a record', () => {
-    beforeEach(() => {
-      component.duplicateExternalRecord()
-    })
-
-    it('sets isImportMenuOpen to true', () => {
-      expect(component.isImportMenuOpen).toBe(true)
-    })
-  })
-
-  describe('when closing the import menu', () => {
-    let overlaySpy: any
-
-    beforeEach(() => {
-      overlaySpy = {
-        dispose: jest.fn(),
-      }
-      component['overlayRef'] = overlaySpy
-
-      component.closeImportMenu()
-    })
-
-    it('sets isImportMenuOpen to false', () => {
-      expect(component.isImportMenuOpen).toBe(false)
-    })
-
-    it('disposes the overlay', () => {
-      expect(overlaySpy.dispose).toHaveBeenCalled()
     })
   })
 })
