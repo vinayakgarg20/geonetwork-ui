@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common'
 import {
   EnvironmentProviders,
   inject,
@@ -26,6 +27,11 @@ import { I18nInterceptor } from './i18n.interceptor'
 
 function i18nInitializerFromLocalStorageFactory() {
   const translate = inject(TranslateService)
+  const document = inject(DOCUMENT)
+  // the language of the document follows the language of the interface
+  translate.onLangChange.subscribe(({ lang }) =>
+    document.documentElement.setAttribute('lang', lang)
+  )
   translate.setFallbackLang(DEFAULT_LANG)
   let storageLang = null
   try {
