@@ -31,8 +31,9 @@ export class DatahubTemplatePageTitleStrategy extends TitleStrategy {
         titlePattern: this.platformService
           .translateKey('datahub-page-title-pattern')
           .pipe(catchError(() => of(null))),
+        // until the record or the organization is known, the page says it is loading
         translatedPageTitle: this.translateService
-          .get(pageTitle)
+          .get(pageTitle === 'entityTitle' ? 'ui.loading' : pageTitle)
           .pipe(catchError(() => of(pageTitle))),
         translatedEntityTitle: this.titleService.title$.pipe(
           catchError(() => of(null))
