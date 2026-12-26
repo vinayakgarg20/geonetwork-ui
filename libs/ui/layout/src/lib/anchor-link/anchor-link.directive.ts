@@ -101,5 +101,11 @@ export class AnchorLinkDirective
       behavior: 'smooth',
       block: 'start',
     })
+    // the keyboard focus goes to the target too, so that the next Tab
+    // continues from there, as with a link to an anchor
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1')
+    }
+    target.focus({ preventScroll: true })
   }
 }
