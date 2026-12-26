@@ -115,7 +115,7 @@ export class AutocompleteComponent
   suggestions$: Observable<AutocompleteItem[]>
   subscription = new Subscription()
   private lastPosition: DOMRect | null = null
-  private intervalIdPosition: number | undefined
+  private trackingFrameId: number | undefined
   enterBtnPosition = 0
   searchActive = false
 
@@ -189,19 +189,23 @@ export class AutocompleteComponent
         this.searching = true
         this.error = null
       }),
-      switchMap((value) => this.action(value)), // this can trigger http requests
+      // this can trigger http requests; an error must not end the outer stream
+      switchMap((value) =>
+        this.action(value).pipe(
+          catchError((error: Error) => {
+            this.error = error.message
+            return of([])
+          }),
+          finalize(() => (this.searching = false))
+        )
+      ),
       shareReplay(1), // share the loaded suggestions to avoid multiple requests
       tap((suggestions) => {
         // forcing the panel to open if there are suggestions
         if (suggestions.length > 0 && !this.searchActive) {
           this.triggerRef?.openPanel()
         }
-      }),
-      catchError((error: Error) => {
-        this.error = error.message
-        return of([])
-      }),
-      finalize(() => (this.searching = false))
+      })
     )
 
     this.suggestions$ = merge(
@@ -264,7 +268,7 @@ export class AutocompleteComponent
     }
 
     this.lastPosition = rect
-    requestAnimationFrame(this.trackPosition)
+    this.trackingFrameId = requestAnimationFrame(this.trackPosition)
   }
 
   /**
@@ -274,15 +278,15 @@ export class AutocompleteComponent
    */
   startTrackingPosition() {
     if (this.forceTrackPosition) {
-      requestAnimationFrame(this.trackPosition)
+      this.trackingFrameId = requestAnimationFrame(this.trackPosition)
     }
   }
 
   ngOnDestroy(): void {
     this.subscription?.unsubscribe()
 
-    if (this.intervalIdPosition) {
-      clearInterval(this.intervalIdPosition)
+    if (this.trackingFrameId !== undefined) {
+      cancelAnimationFrame(this.trackingFrameId)
     }
   }
 
