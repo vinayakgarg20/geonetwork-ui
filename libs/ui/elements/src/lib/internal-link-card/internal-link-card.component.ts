@@ -63,6 +63,8 @@ export class InternalLinkCardComponent implements OnInit {
   @Input() linkHref: string = null
   @Input() metadataQualityDisplay: boolean
   @Input() favoriteTemplate: TemplateRef<{ $implicit: CatalogRecord }>
+  // one level below the heading that precedes the list of cards
+  @Input() headingLevel: 2 | 3 | 4 = 4
   @Input() set size(value: CardSize) {
     this._size = value
     this.cardClass = `size-${value}`

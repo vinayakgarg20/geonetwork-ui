@@ -25,6 +25,8 @@ marker('datahub.header.organizations')
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [CommonModule, RouterLink, TranslateDirective],
+  // a role rather than a <nav> wrapper, so that the layout classes given to the host keep applying to the tabs
+  host: { role: 'navigation' },
 })
 export class NavigationMenuComponent {
   private routerFacade = inject(RouterFacade)
