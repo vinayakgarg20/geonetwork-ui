@@ -8,6 +8,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { importProvidersFrom } from '@angular/core'
 import { OnlineServiceResourceInputComponent } from './online-service-resource-input.component'
 import { provideI18n } from '@geonetwork-ui/util/i18n'
+import { DatasetServiceDistribution } from '@geonetwork-ui/common/domain/model/record'
 
 export default {
   title: 'Elements/OnlineServiceResourceInputComponent',
@@ -26,11 +27,12 @@ export default {
   },
 } as Meta<OnlineServiceResourceInputComponent>
 
+// the URL is not known yet
 const emptyService = {
-  type: 'service' as const,
-  url: undefined,
-  accessServiceProtocol: 'ogcFeatures' as const,
-}
+  type: 'service',
+  url: undefined as unknown as URL,
+  accessServiceProtocol: 'ogcFeatures',
+} satisfies DatasetServiceDistribution
 
 export const Default: StoryObj<OnlineServiceResourceInputComponent> = {
   args: {

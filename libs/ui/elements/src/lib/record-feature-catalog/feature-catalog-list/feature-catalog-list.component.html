@@ -71,7 +71,7 @@
                         data-test="cell-content"
                       >
                         @if (col.key === 'values') {
-                          @if (row.values?.length > 0) {
+                          @if (row.values?.length) {
                             <gn-ui-cell-popin
                               #popinRef
                               [scrollContainer]="scrollContainer"
@@ -115,7 +115,7 @@
                           <gn-ui-truncated-text
                             [scrollContainer]="scrollContainer"
                             [cdkScrollContainer]="scrollable"
-                            [text]="row[col.key]"
+                            [text]="$any(row)[col.key]"
                           ></gn-ui-truncated-text>
                         }
                       </div>

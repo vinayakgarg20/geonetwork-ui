@@ -20,7 +20,7 @@ export class Gn4SettingsService {
   // all settings are read in a single request; it is not cancelled when the first
   // subscriber leaves, otherwise the next one would send it again
   private settings$ = defer(() =>
-    this.siteApiService.getSettingsSet(null, [...SETTING_KEYS])
+    this.siteApiService.getSettingsSet(undefined, [...SETTING_KEYS])
   ).pipe(shareReplay({ bufferSize: 1, refCount: false }))
 
   public identicon$: Observable<string> = this.getSettingsSetValueByKey(
@@ -38,7 +38,11 @@ export class Gn4SettingsService {
     'system/platform/version'
   )
 
-  private getSettingsSetValueByKey(key: SettingKey) {
-    return this.settings$.pipe(map((settings) => settings[key]))
+  private getSettingsSetValueByKey<T extends string | boolean>(
+    key: SettingKey
+  ): Observable<T> {
+    return this.settings$.pipe(
+      map((settings) => (settings as Record<string, T>)[key])
+    )
   }
 }

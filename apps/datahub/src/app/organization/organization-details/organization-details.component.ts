@@ -79,7 +79,9 @@ export class OrganizationDetailsComponent implements OnInit, OnDestroy {
 
   isSearchFacadeLoading$ = of(true)
 
-  currentOrganization$ = new BehaviorSubject<Organization>(null)
+  currentOrganization$ = new BehaviorSubject<Organization>(
+    null as unknown as Organization
+  )
   @Input() set organization(value: Organization) {
     this.currentOrganization$.next(value)
   }

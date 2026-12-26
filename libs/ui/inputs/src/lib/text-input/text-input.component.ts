@@ -33,7 +33,7 @@ export class TextInputComponent {
       // make sure the native element value is up to date
       // TODO: use form() signal when migrated to angular 22 for cleaner implementation
       if (this.inputRef()) {
-        this.inputRef().nativeElement.value = v
+        this.inputRef()!.nativeElement.value = v
       }
       return v
     },
@@ -56,7 +56,7 @@ export class TextInputComponent {
       // make sure the native element type is up to date
       // TODO: use form() signal when migrated to angular 22 for cleaner implementation
       if (this.inputRef()) {
-        this.inputRef().nativeElement.type = type
+        this.inputRef()!.nativeElement.type = type
       }
       return type
     },
@@ -72,7 +72,7 @@ export class TextInputComponent {
   inputRef = viewChild<ElementRef<HTMLInputElement>>('input')
 
   isValid = computed<boolean>(() => {
-    const isValid = this.inputRef().nativeElement.checkValidity()
+    const isValid = this.inputRef()!.nativeElement.checkValidity()
     const isEmpty = this.inputModel().trim() === ''
     const isRequired = this.required()
     return isValid && !(isEmpty && isRequired)

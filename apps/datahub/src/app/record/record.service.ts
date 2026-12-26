@@ -22,7 +22,9 @@ export class RecordService {
   private recordsRepository = inject(RecordsRepositoryInterface)
   private platformServiceInterface = inject(PlatformServiceInterface)
 
-  metadata$ = new BehaviorSubject<CatalogRecord>(null)
+  metadata$ = new BehaviorSubject<CatalogRecord>(
+    null as unknown as CatalogRecord
+  )
 
   back(): void {
     this.router.lastSuccessfulNavigation()?.previousNavigation

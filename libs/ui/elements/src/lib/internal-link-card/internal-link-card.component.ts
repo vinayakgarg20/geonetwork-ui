@@ -62,7 +62,7 @@ export class InternalLinkCardComponent implements OnInit {
   protected elementRef = inject(ElementRef)
 
   @Input() record: CatalogRecord
-  @Input() linkHref: string = null
+  @Input() linkHref: string | null = null
   @Input() metadataQualityDisplay: boolean
   @Input() favoriteTemplate: TemplateRef<{ $implicit: CatalogRecord }>
   // one level below the heading that precedes the list of cards
@@ -83,7 +83,7 @@ export class InternalLinkCardComponent implements OnInit {
   private _size: CardSize = 'L'
 
   ngOnInit(): void {
-    this.abstract = removeWhitespace(stripHtml(this.record?.abstract))
+    this.abstract = removeWhitespace(stripHtml(this.record?.abstract) as string)
     this.subscription.add(
       fromEvent(this.elementRef.nativeElement, 'click').subscribe(() =>
         this.mdSelect.emit(this.record)

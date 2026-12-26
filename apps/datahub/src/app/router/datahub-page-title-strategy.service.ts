@@ -23,7 +23,7 @@ export class DatahubTemplatePageTitleStrategy extends TitleStrategy {
     this.titleSubscription?.unsubscribe()
 
     if (!(pageTitle === 'entityTitle')) {
-      this.titleService.setTitle(null)
+      this.titleService.setTitle(null as unknown as string)
     }
 
     if (pageTitle !== undefined) {

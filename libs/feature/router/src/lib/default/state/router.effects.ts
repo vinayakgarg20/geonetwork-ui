@@ -73,7 +73,10 @@ export class RouterEffects {
           .buildFiltersFromFieldValues(searchParams)
           .pipe(map((filters) => [searchParams, filters] as const))
       ),
-      startWith([null, {}] as [Record<string, string>, FieldFilters]),
+      startWith([null, {}] as unknown as [
+        Record<string, string>,
+        FieldFilters,
+      ]),
       pairwise(),
       mergeMap(([[oldParams, oldFilters], [newParams, newFilters]]) => {
         const searchId = this.routerConfig.searchStateId

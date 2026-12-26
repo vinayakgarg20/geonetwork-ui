@@ -40,7 +40,9 @@ export class RouterSearchService implements SearchServiceI {
     sortBy = newFilters['any'] ? SortByEnum.RELEVANCY : sortBy
     this.facade.setSearch({
       ...fieldSearchParams,
-      [ROUTE_PARAMS.SORT]: sortBy ? sortByToString(sortBy) : undefined,
+      [ROUTE_PARAMS.SORT]: sortBy
+        ? sortByToString(sortBy)
+        : (undefined as unknown as string),
     })
   }
 

@@ -99,7 +99,9 @@ export class BlockListComponent
     // the current page must be kept if the array is a new one with the same content
     if (
       previousValue?.length === currentValue?.length &&
-      previousValue?.every((item, index) => item === currentValue[index])
+      previousValue?.every(
+        (item: unknown, index: number) => item === currentValue[index]
+      )
     )
       return
     this.currentPage_ = 0
@@ -134,7 +136,7 @@ export class BlockListComponent
       block.nativeElement.style.display =
         index >= this.currentPage_ * this.pageSize &&
         index < (this.currentPage_ + 1) * this.pageSize
-          ? null
+          ? ''
           : 'none'
     })
   }
