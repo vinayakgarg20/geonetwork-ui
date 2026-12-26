@@ -12,6 +12,7 @@ import {
 import {
   FieldFilters,
   SortByEnum,
+  SortByField,
 } from '@geonetwork-ui/common/domain/model/search'
 import { Actions, createEffect, ofType } from '@ngrx/effects'
 import { navigation } from '@ngrx/router-store/data-persistence'
@@ -31,6 +32,14 @@ import { ROUTE_PARAMS } from '../constants'
 import { sortByFromString, sortByToString } from '@geonetwork-ui/util/shared'
 import { ROUTER_CONFIG, RouterConfigModel } from '../router.config'
 import { RouterService } from '../router.service'
+
+function getPage(params: Record<string, string>): number {
+  return ROUTE_PARAMS.PAGE in params ? parseInt(params[ROUTE_PARAMS.PAGE]) : 1
+}
+
+function isSame(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a) === JSON.stringify(b)
+}
 
 @Injectable()
 export class RouterEffects {
@@ -65,54 +74,31 @@ export class RouterEffects {
       ),
       startWith([null, {}] as [Record<string, string>, FieldFilters]),
       pairwise(),
-      map(([[oldParams, oldFilters], [newParams, newFilters]]) => {
-        let sortBy =
-          ROUTE_PARAMS.SORT in newParams
-            ? sortByFromString(newParams[ROUTE_PARAMS.SORT])
-            : this.routerService.getDefaultSort()
-        let pageNumber =
-          ROUTE_PARAMS.PAGE in newParams
-            ? parseInt(newParams[ROUTE_PARAMS.PAGE])
-            : 1
-        if (oldParams !== null) {
-          const oldSort =
-            ROUTE_PARAMS.SORT in oldParams
-              ? sortByFromString(oldParams[ROUTE_PARAMS.SORT])
-              : this.routerService.getDefaultSort()
-          if (JSON.stringify(sortBy) === JSON.stringify(oldSort)) {
-            sortBy = null
-          }
-          const oldPage =
-            ROUTE_PARAMS.PAGE in oldParams
-              ? parseInt(oldParams[ROUTE_PARAMS.PAGE])
-              : 1
-          if (pageNumber === oldPage) {
-            pageNumber = null
-          }
-        }
-        const filters =
-          JSON.stringify(oldFilters) === JSON.stringify(newFilters)
-            ? null
-            : newFilters
-        return [sortBy, pageNumber, filters] as const
-      }),
-      mergeMap(([sortBy, pageNumber, filters]) => {
+      mergeMap(([[oldParams, oldFilters], [newParams, newFilters]]) => {
+        const searchId = this.routerConfig.searchStateId
+        const isFirst = oldParams === null
+        const sortBy = this.getSortBy(newParams)
+        const page = getPage(newParams)
         const actions: SearchActions[] = []
-        if (filters !== null) {
-          actions.push(new SetFilters(filters, this.routerConfig.searchStateId))
+        if (!isSame(newFilters, oldFilters)) {
+          actions.push(new SetFilters(newFilters, searchId))
         }
-        if (sortBy !== null) {
-          actions.push(new SetSortBy(sortBy, this.routerConfig.searchStateId))
+        if (isFirst || !isSame(sortBy, this.getSortBy(oldParams))) {
+          actions.push(new SetSortBy(sortBy, searchId))
         }
-        if (pageNumber !== null) {
-          actions.push(
-            new Paginate(pageNumber, this.routerConfig.searchStateId)
-          )
+        if (isFirst || page !== getPage(oldParams)) {
+          actions.push(new Paginate(page, searchId))
         }
-        return of(...actions)
+        return actions
       })
     )
   )
+
+  private getSortBy(params: Record<string, string>): SortByField {
+    return ROUTE_PARAMS.SORT in params
+      ? sortByFromString(params[ROUTE_PARAMS.SORT])
+      : this.routerService.getDefaultSort()
+  }
 
   /**
    * This effect is needed because on the page load, the search params from the URL are
