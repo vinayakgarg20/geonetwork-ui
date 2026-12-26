@@ -48,6 +48,11 @@ export class InteractiveTableComponent {
     }
   }
 
+  // the rows are only expected to be records for the tooltip and the tests
+  asRecord(item: unknown): CatalogRecord {
+    return item as CatalogRecord
+  }
+
   getItemTitle(item: CatalogRecord) {
     if (!this.isDraftPage) {
       if (item.extras?.isHarvested) {
