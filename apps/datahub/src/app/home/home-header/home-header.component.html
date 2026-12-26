@@ -41,8 +41,11 @@
         data-test="headerShortcuts"
       >
         @if (showFavoritesButton$ | async) {
+          <!-- the inner button takes the focus, and the router link follows its click:
+          without tabindex, the router link would make the host a second tab stop -->
           <datahub-header-badge-button
             [routerLink]="ROUTE_SEARCH"
+            tabindex="-1"
             icon="matStarOutline"
             label="datahub.header.myfavorites"
             [toggled]="searchFacade.favoritesOnly$ | async"
