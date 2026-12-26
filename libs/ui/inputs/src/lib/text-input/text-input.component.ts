@@ -40,6 +40,8 @@ export class TextInputComponent {
   disabled = input<boolean>()
   suggestions = input<string[]>([])
   autofocus = input(false)
+  // id of the native input, for a <label for> to name it; without it, the placeholder names the input
+  inputId = input<string>()
   type = input('text', {
     transform: (type: string) => {
       // make sure the native element type is up to date

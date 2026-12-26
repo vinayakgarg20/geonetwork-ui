@@ -18,6 +18,8 @@ export class CopyTextButtonComponent {
   @Input() tooltipText: string
   @Input() displayText = true
   @Input() rows = 1
+  // name of the read-only field that shows the text
+  @Input() textLabel?: string
 
   // the event is not used anymore: the focus stays on the button after a copy
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
