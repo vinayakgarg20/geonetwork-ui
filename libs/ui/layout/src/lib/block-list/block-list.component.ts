@@ -79,6 +79,8 @@ export class BlockListComponent implements AfterViewInit, Paginable {
 
   protected refreshBlocksVisibility = () => {
     this.blocks.forEach((block, index) => {
+      // each block is an item of the list exposed by the container
+      block.nativeElement.setAttribute('role', 'listitem')
       block.nativeElement.style.display =
         index >= this.currentPage_ * this.pageSize &&
         index < (this.currentPage_ + 1) * this.pageSize
