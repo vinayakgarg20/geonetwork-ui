@@ -10,9 +10,12 @@ import {
 } from '@angular/core'
 import { NgClass } from '@angular/common'
 import { FormsModule } from '@angular/forms'
+import { NgIcon, provideIcons } from '@ng-icons/core'
+import { matErrorOutline } from '@ng-icons/material-icons/baseline'
 import { AutofocusDirective } from '@geonetwork-ui/util/shared'
 
 let nextSuggestionsId = 0
+let nextErrorId = 0
 
 @Component({
   selector: 'gn-ui-text-input',
@@ -20,7 +23,8 @@ let nextSuggestionsId = 0
   styleUrls: ['./text-input.component.css'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, FormsModule, AutofocusDirective],
+  imports: [NgClass, FormsModule, AutofocusDirective, NgIcon],
+  viewProviders: [provideIcons({ matErrorOutline })],
 })
 export class TextInputComponent {
   value = input<string, string>('', {
@@ -42,6 +46,9 @@ export class TextInputComponent {
   autofocus = input(false)
   // id of the native input, for a <label for> to name it; without it, the placeholder names the input
   inputId = input<string>()
+  // shown under the field when the value typed is not valid, so that the error is not told by
+  // the colour alone; say what is expected, e.g. a format with an example
+  errorMessage = input<string>()
   type = input('text', {
     transform: (type: string) => {
       // make sure the native element type is up to date
@@ -56,7 +63,10 @@ export class TextInputComponent {
   valueChange = output<string>()
 
   inputModel = signal('')
+  // the user typed in the field: an error is only reported from then on
+  touched = signal(false)
   suggestionsId = `gn-ui-text-input-suggestions-${nextSuggestionsId++}`
+  errorId = `gn-ui-text-input-error-${nextErrorId++}`
   inputRef = viewChild<ElementRef<HTMLInputElement>>('input')
 
   isValid = computed<boolean>(() => {
@@ -66,11 +76,14 @@ export class TextInputComponent {
     return isValid && !(isEmpty && isRequired)
   })
 
+  showsError = computed<boolean>(() => this.touched() && !this.isValid())
+
   private lastEmittedValue: string | undefined = undefined
 
   handleChange($event: Event) {
     const input = $event.target as HTMLInputElement
     const value = input.value
+    this.touched.set(true)
     if (value === this.lastEmittedValue) return
     this.inputModel.set(value)
     this.lastEmittedValue = value

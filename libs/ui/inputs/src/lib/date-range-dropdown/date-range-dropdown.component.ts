@@ -26,6 +26,7 @@ import { type Locale } from 'date-fns/locale'
 import { NgIcon, provideIcons, provideNgIconsConfig } from '@ng-icons/core'
 import {
   matClose,
+  matErrorOutline,
   matExpandLess,
   matExpandMore,
 } from '@ng-icons/material-icons/baseline'
@@ -62,6 +63,7 @@ let nextPanelId = 0
     provideIcons({
       iconoirCalendar,
       matClose,
+      matErrorOutline,
       matExpandLess,
       matExpandMore,
     }),
