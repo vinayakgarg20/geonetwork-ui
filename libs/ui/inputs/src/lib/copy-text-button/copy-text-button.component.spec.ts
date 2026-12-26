@@ -42,8 +42,8 @@ describe('CopyTextButtonComponent', () => {
     it('should copy text to clipboard', () => {
       expect(clipboardMock.writeText).toHaveBeenCalledWith(component.text)
     })
-    it('should blur the target element', () => {
-      expect(eventMock.target.blur).toHaveBeenCalled()
+    it('keeps the focus on the button', () => {
+      expect(eventMock.target.blur).not.toHaveBeenCalled()
     })
   })
 })

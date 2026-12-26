@@ -19,8 +19,9 @@ export class CopyTextButtonComponent {
   @Input() displayText = true
   @Input() rows = 1
 
-  copyText(event: MouseEvent) {
+  // the event is not used anymore: the focus stays on the button after a copy
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  copyText(event?: MouseEvent) {
     navigator.clipboard.writeText(this.text)
-    ;(event.target as HTMLElement).blur()
   }
 }
