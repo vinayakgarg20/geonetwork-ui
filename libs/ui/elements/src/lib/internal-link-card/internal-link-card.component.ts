@@ -55,6 +55,8 @@ type CardSize = 'L' | 'M' | 'S' | 'XS'
   templateUrl: './internal-link-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./internal-link-card.component.scss'],
+  // the size sets the maximal width of the component, that the link covers
+  host: { '[class]': 'cardClass' },
 })
 export class InternalLinkCardComponent implements OnInit {
   protected elementRef = inject(ElementRef)

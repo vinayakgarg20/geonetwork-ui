@@ -1,9 +1,13 @@
+<!-- the link covers the whole card and is named by the title; the controls
+of the card are placed above it, so that none of them sits inside the link -->
 <a
   [attr.href]="linkHref"
   target="_self"
-  class="record-card"
-  [ngClass]="cardClass"
+  class="record-card__link"
+  data-test="recordLink"
+  ><span class="sr-only">{{ record.title }}</span></a
 >
+<div class="record-card" [ngClass]="cardClass">
   @if (shouldShowThumbnail) {
     <gn-ui-thumbnail
       class="record-card__thumbnail"
@@ -60,7 +64,7 @@
   @if (size === 'M') {
     <ng-container [ngTemplateOutlet]="footerTpl"></ng-container>
   }
-</a>
+</div>
 
 <ng-template #footerTpl>
   <div class="record-card__footer" [class.mt-auto]="size !== 'M'">
@@ -99,7 +103,7 @@
         ></gn-ui-kind-badge>
         @if (metadataQualityDisplay) {
           <gn-ui-metadata-quality
-            class="flex items-center min-w-[113px]"
+            class="record-card__control flex items-center min-w-[113px]"
             [smaller]="true"
             [metadata]="record"
             [metadataQualityDisplay]="metadataQualityDisplay"
@@ -108,7 +112,7 @@
         }
       </div>
       <div
-        class="flex justify-center"
+        class="record-card__control flex justify-center"
         data-cy="recordFav"
         [ngClass]="displayContactIconOnly ? 'px-1' : 'px-4'"
       >

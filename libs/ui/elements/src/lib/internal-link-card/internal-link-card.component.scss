@@ -1,24 +1,52 @@
+/* the card is the component itself: the link that covers it is positioned on it */
+:host {
+  @apply block relative;
+
+  &.size-M {
+    @apply max-w-[940px];
+  }
+
+  &.size-S {
+    @apply max-w-[572px];
+  }
+
+  &.size-XS {
+    @apply max-w-[280px];
+  }
+}
+
+.record-card__link {
+  @apply absolute inset-0 z-[1] rounded-md;
+}
+
+/* the controls of the card are above the link */
+.record-card__control {
+  @apply relative z-[2];
+}
+
 .record-card {
-  @apply rounded-md bg-white hover:cursor-pointer hover:bg-slate-50 overflow-hidden items-stretch flex flex-row md:gap-0 justify-between py-3 pl-3 pr-5;
+  @apply rounded-md bg-white overflow-hidden items-stretch flex flex-row md:gap-0 justify-between py-3 pl-3 pr-5;
 
   &.size-L {
     @apply w-full md:h-[208px] gap-5;
   }
 
   &.size-M {
-    @apply max-w-[940px] gap-4 flex-wrap;
+    @apply gap-4 flex-wrap;
   }
 
   &.size-S {
-    @apply max-w-[572px] md:h-[315px] gap-4;
+    @apply md:h-[315px] gap-4;
   }
 
   &.size-XS {
-    @apply max-w-[280px] md:h-[315px] gap-4;
+    @apply md:h-[315px] gap-4;
   }
 }
 
-.record-card:hover {
+:host(:hover) .record-card {
+  @apply bg-slate-50;
+
   .record-card__title {
     @apply text-primary;
   }
