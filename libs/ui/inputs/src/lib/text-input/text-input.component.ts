@@ -46,6 +46,8 @@ export class TextInputComponent {
   autofocus = input(false)
   // id of the native input, for a <label for> to name it; without it, the placeholder names the input
   inputId = input<string>()
+  // purpose of a field asking for the user's own data (e.g. 'email'), for autofill
+  autocomplete = input<string>()
   // shown under the field when the value typed is not valid, so that the error is not told by
   // the colour alone; say what is expected, e.g. a format with an example
   errorMessage = input<string>()

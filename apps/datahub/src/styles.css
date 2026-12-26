@@ -2,6 +2,8 @@ html,
 body {
   height: 100%;
   color: var(--color-main);
+  /* declared with the text colour, so that the text stays readable whatever the browser background */
+  background-color: white;
 }
 
 body {
