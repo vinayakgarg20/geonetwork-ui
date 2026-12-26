@@ -99,8 +99,11 @@ of the card are placed above it, so that none of them sits inside the link -->
           [contentTemplate]="customTemplate"
           class="pt-1"
         >
-          <ng-template #customTemplate></ng-template
-        ></gn-ui-kind-badge>
+          <!-- only the icon is shown: its label goes to screen readers -->
+          <ng-template #customTemplate let-label
+            ><span class="sr-only">{{ label }}</span></ng-template
+          ></gn-ui-kind-badge
+        >
         @if (metadataQualityDisplay) {
           <gn-ui-metadata-quality
             class="record-card__control flex items-center min-w-[113px]"
