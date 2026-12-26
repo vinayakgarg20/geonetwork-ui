@@ -101,6 +101,12 @@ export class DropdownSelectorComponent<T = unknown> implements OnInit {
     return this.title.toLowerCase().replace(/[^a-z]+/g, '-')
   }
 
+  // the title without its final punctuation ("Sort by:" gives "Sort by"),
+  // followed by the current choice in the name of the trigger
+  get triggerTitle(): string {
+    return (this.title ?? '').replace(/[\s:.…]+$/, '')
+  }
+
   getChoiceLabel(): string {
     return this.selectedChoice?.label ?? '\u00A0'
   }
@@ -117,7 +123,7 @@ export class DropdownSelectorComponent<T = unknown> implements OnInit {
   }
 
   onSelectValue(choice: DropdownChoice<T>) {
-    this.closeOverlay()
+    this.closeOverlayAndFocusTrigger()
     this.selected = choice.value
     this.selectValue.emit(this.selected)
   }
@@ -138,6 +144,16 @@ export class DropdownSelectorComponent<T = unknown> implements OnInit {
 
   closeOverlay() {
     this.overlayOpen = false
+  }
+
+  // not on (detach), which also fires when the component is destroyed
+  closeOverlayAndFocusTrigger() {
+    this.closeOverlay()
+    this.focusTrigger()
+  }
+
+  focusTrigger() {
+    this.overlayOrigin.elementRef.nativeElement.querySelector('button')?.focus()
   }
 
   focusFirstItem() {
@@ -181,7 +197,11 @@ export class DropdownSelectorComponent<T = unknown> implements OnInit {
       event.preventDefault()
       this.shiftItemFocus(-1)
     } else if (keyCode === 'Escape') {
-      this.closeOverlay()
+      event.preventDefault()
+      this.closeOverlayAndFocusTrigger()
+    } else if (keyCode === 'Tab') {
+      // like a native select: Tab leaves the list from the trigger
+      this.closeOverlayAndFocusTrigger()
     }
   }
 
