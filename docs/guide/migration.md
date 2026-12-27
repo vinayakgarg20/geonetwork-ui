@@ -136,6 +136,12 @@ message of an alert.
 The panel opened by `gn-ui-dropdown-multiselect` and `gn-ui-date-range-dropdown` has the `dialog` role instead of `listbox`, because it contains
 a search field, check boxes or calendars. Tests which look for `[role=listbox]` in these panels must look for `[role=dialog]`.
 
+### Darker grays in the default theme
+
+`gray-800`, `gray-900` and `gray-950` are now darkened, when needed, until they are readable on the background of the theme. Borders of the fields,
+secondary buttons and secondary texts are darker, and links in a text are underlined. The names of the colors do not change: if your application
+overrides these colors, it keeps its own.
+
 ### More precise types
 
 These changes only concern the types, nothing changes when the application runs.
