@@ -142,6 +142,12 @@ a search field, check boxes or calendars. Tests which look for `[role=listbox]` 
 secondary buttons and secondary texts are darker, and links in a text are underlined. The names of the colors do not change: if your application
 overrides these colors, it keeps its own.
 
+### Headings of the record lists
+
+The titles of the records in the news feed, in the rows and in the cards of the results are `h3` instead of `h1`, so that a page has a single `h1`.
+`gn-ui-internal-link-card` has a new `[headingLevel]` input (`4` by default, as before). Style sheets and tests which target these tags must be
+adapted.
+
 ### More precise types
 
 These changes only concern the types, nothing changes when the application runs.
