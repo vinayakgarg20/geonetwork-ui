@@ -167,15 +167,18 @@ message of an alert, loading indicator.
 The panel opened by `gn-ui-dropdown-multiselect` and `gn-ui-date-range-dropdown` has the `dialog` role instead of `listbox`, because it contains
 a search field, check boxes or calendars. Tests which look for `[role=listbox]` in these panels must look for `[role=dialog]`.
 
-### Darker grays in the default theme
+### Darker borders, buttons and secondary texts
 
-`gray-800`, `gray-900` and `gray-950` are now darkened, when needed, until they are readable on the background of the theme. Borders of the fields,
-secondary buttons and secondary texts are darker, and links in a text are underlined. The names of the colors do not change: if your application
-overrides these colors, it keeps its own.
+Borders of the fields, secondary buttons and secondary texts use darker grays, and links in a text are underlined.
+
+`gray-800`, `gray-900` and `gray-950` are now darkened, when needed, until they are readable on the background of the theme. They do not change with
+the default theme. The names of the colors do not change either: if your application overrides these colors, it keeps its own.
 
 ### Headings of the record lists
 
-The titles of the records in the news feed, in the rows and in the cards of the results are `h3` instead of `h1`, so that a page has a single `h1`.
+The titles of the records in the news feed and in the cards of the results are `h3` instead of `h1`, so that a page has a single `h1`. In the rows of
+the results, they are `h2` instead of `h4`.
+
 `gn-ui-internal-link-card` has a new `[headingLevel]` input (`4` by default, as before). Style sheets and tests which target these tags must be
 adapted.
 
