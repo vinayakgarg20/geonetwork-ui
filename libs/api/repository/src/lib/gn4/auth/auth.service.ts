@@ -36,18 +36,11 @@ export class AuthService {
     if (baseUrl.startsWith('${current_url}?') && locationHasQueryParams) {
       baseUrl = baseUrl.replace('?', '&')
     }
+    const currentPath = this.location.prepareExternalUrl(this.location.path())
+    const currentUrl = new URL(currentPath, window.location.href).toString()
+    baseUrl = this.injectLocation(baseUrl, '${current_url}', currentUrl)
+    baseUrl = this.injectLocation(baseUrl, '${current_path}', currentPath)
     return baseUrl
-      .replace(
-        '${current_url}',
-        new URL(
-          this.location.prepareExternalUrl(this.location.path()),
-          window.location.href
-        ).toString()
-      )
-      .replace(
-        '${current_path}',
-        this.location.prepareExternalUrl(this.location.path())
-      )
       .replace('${lang2}', toLang2(this.translateService.getCurrentLang()))
       .replace('${lang3}', toLang3(this.translateService.getCurrentLang()))
   }
@@ -60,6 +53,15 @@ export class AuthService {
     return this.baseSettingsUrl.replace(
       '${lang3}',
       toLang3(this.translateService.getCurrentLang())
+    )
+  }
+
+  // a location given as a query param has to be encoded, otherwise the login page
+  // would mistake the query params of the location for its own and lose them
+  private injectLocation(url: string, placeholder: string, location: string) {
+    const isQueryParam = url.split(placeholder)[0].includes('?')
+    return url.replace(placeholder, () =>
+      isQueryParam ? encodeURIComponent(location) : location
     )
   }
 }
