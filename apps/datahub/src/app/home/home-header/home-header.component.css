@@ -1,3 +1,15 @@
+/* the login button must not move when going from this page to a record: the header of the
+   record page has a 1024px wide column with an inner padding of 16px, whereas here the
+   column is inside a padding of 20px */
+.aligned-with-record-actions {
+  right: max(-4px, 50% - 496px);
+}
+datahub-login-button {
+  --gn-ui-button-rounded: 8px;
+  --gn-ui-button-height: 32px;
+  --gn-ui-button-bg-hover: var(--color-primary-lightest);
+  --gn-ui-button-padding: 4px;
+}
 ::ng-deep .mdc-menu-surface.mat-mdc-autocomplete-panel {
   margin-top: 10px !important;
   border-radius: 8px;
